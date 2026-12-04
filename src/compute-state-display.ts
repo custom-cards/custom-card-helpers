@@ -1,4 +1,4 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 import { formatDateTime } from "./datetime/format_date_time";
 import { formatDate } from "./datetime/format_date";
 import { formatTime } from "./datetime/format_time";
@@ -8,7 +8,7 @@ import { formatNumber, isNumericState } from "./format-number";
 
 export const computeStateDisplay = (
   localize: LocalizeFunc,
-  stateObj: HassEntity,
+  stateObj: HassEntityState,
   locale: FrontendLocaleData,
   state?: string
 ): string => {

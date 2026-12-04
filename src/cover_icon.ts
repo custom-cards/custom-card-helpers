@@ -1,7 +1,7 @@
 /** Return an icon representing a cover state. */
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 
-export const coverIcon = (state: HassEntity): string => {
+export const coverIcon = (state: HassEntityState): string => {
   const open = state.state !== "closed";
   switch (state.attributes.device_class) {
     case "garage":
