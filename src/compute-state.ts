@@ -1,4 +1,4 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 
 const CAP_STATE: string[] = [
   "on",
@@ -9,7 +9,7 @@ const CAP_STATE: string[] = [
   "unlocked",
 ];
 
-export const computeState = (stateObj: HassEntity): string => {
+export const computeState = (stateObj: HassEntityState): string => {
   const state = stateObj.state;
   const unit = stateObj.attributes.unit_of_measurement;
 

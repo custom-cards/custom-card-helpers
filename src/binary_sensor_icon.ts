@@ -1,8 +1,8 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 
 /** Return an icon representing a binary sensor state. */
 
-export const binarySensorIcon = (state?: string, stateObj?: HassEntity) => {
+export const binarySensorIcon = (state?: string, stateObj?: HassEntityState) => {
   const is_off = state === "off";
   switch (stateObj?.attributes.device_class) {
     case "battery":

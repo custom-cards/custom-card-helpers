@@ -1,6 +1,6 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 import { computeDomain } from "./compute-domain";
 
-export function computeStateDomain(stateObj: HassEntity) {
+export function computeStateDomain(stateObj: HassEntityState) {
   return computeDomain(stateObj.entity_id);
 }
