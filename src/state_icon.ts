@@ -1,4 +1,4 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 import { computeDomain } from "./compute-domain";
 import { DEFAULT_DOMAIN_ICON } from "./const";
 import { binarySensorIcon } from "./binary_sensor_icon";
@@ -8,13 +8,13 @@ import { inputDateTimeIcon } from "./input_datetime_icon";
 import { domainIcon } from "./domain_icons";
 
 const domainIcons = {
-  binary_sensor: (stateObj: HassEntity) => binarySensorIcon(stateObj.state, stateObj),
+  binary_sensor: (stateObj: HassEntityState) => binarySensorIcon(stateObj.state, stateObj),
   cover: coverIcon,
   sensor: sensorIcon,
   input_datetime: inputDateTimeIcon,
 };
 
-export const stateIcon = (state: HassEntity) => {
+export const stateIcon = (state: HassEntityState) => {
   if (!state) {
     return DEFAULT_DOMAIN_ICON;
   }
