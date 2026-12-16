@@ -41,7 +41,7 @@
   "homepage": "https://github.com/custom-cards/custom-card-helpers#readme",
   "dependencies": {
     "home-assistant-js-websocket": "^9.10.0",
-    "intl-messageformat": "^12.2.0",
+    "intl-messageformat": "^12.2.1",
     "superstruct": "^2.0.2"
   },
   "peerDependencies": {
