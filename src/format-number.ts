@@ -1,13 +1,13 @@
 //REF: https://github.com/home-assistant/frontend/blob/dev/src/common/number/format_number.ts
 
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 import { FrontendLocaleData, NumberFormat } from "./types";
 
 /**
  * Returns true if the entity is considered numeric based on the attributes it has
  * @param stateObj The entity state object
  */
- export const isNumericState = (stateObj: HassEntity): boolean =>
+ export const isNumericState = (stateObj: HassEntityState): boolean =>
  !!stateObj.attributes.unit_of_measurement ||
  !!stateObj.attributes.state_class;
 

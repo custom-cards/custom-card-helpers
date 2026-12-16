@@ -1,4 +1,4 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 
 const DOMAIN_ICONS: Record<string, string> = {
   light: "mdi:lightbulb",
@@ -18,7 +18,7 @@ const DOMAIN_ICONS: Record<string, string> = {
   weather: "mdi:weather-cloudy",
 };
 
-export const computeIcon = (stateObj: HassEntity, icon?: string): string => {
+export const computeIcon = (stateObj: HassEntityState, icon?: string): string => {
   if (icon) {
     return icon;
   }

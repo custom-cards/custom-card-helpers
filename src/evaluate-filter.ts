@@ -1,4 +1,4 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 
 /** Parse a state/attribute/filter value as a finite number, or return undefined. */
 const toNumber = (value: unknown): number | undefined => {
@@ -42,7 +42,7 @@ const matchesRegex = (state: unknown, pattern: unknown): boolean => {
  * Numeric states and values are compared as numbers; anything else is compared
  * as a string. Returns false when the entity or attribute does not exist.
  */
-export const evaluateFilter = (stateObj: HassEntity | undefined, filter: any): boolean => {
+export const evaluateFilter = (stateObj: HassEntityState | undefined, filter: any): boolean => {
   if (!stateObj) {
     return false;
   }
