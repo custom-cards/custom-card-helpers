@@ -1,5 +1,5 @@
 /** Return an icon representing a sensor state. */
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 import { UNIT_C, UNIT_F } from "./const";
 import { domainIcon } from "./domain_icons";
 
@@ -12,7 +12,7 @@ const fixedDeviceClassIcons = {
   signal_strength: "mdi:wifi",
 };
 
-export const sensorIcon = (state: HassEntity) => {
+export const sensorIcon = (state: HassEntityState) => {
   const dclass = state.attributes.device_class;
 
   if (dclass && dclass in fixedDeviceClassIcons) {

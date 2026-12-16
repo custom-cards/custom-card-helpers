@@ -1,6 +1,6 @@
 import {
-  HassEntities,
-  HassEntity,
+  HassEntityStates,
+  HassEntityState,
   HassConfig,
   Auth,
   Connection,
@@ -259,7 +259,7 @@ export interface HomeAssistant {
   auth: Auth;
   connection: Connection;
   connected: boolean;
-  states: HassEntities;
+  states: HassEntityStates;
   services: HassServices;
   config: HassConfig;
   themes: Themes;
@@ -301,12 +301,12 @@ export interface HomeAssistant {
   // added in a specific Home Assistant version - check before calling, or gate
   // on `hass.config.version`.
   /** @since Home Assistant 2024.4 */
-  formatEntityState?: (stateObj: HassEntity, state?: string) => string;
+  formatEntityState?: (stateObj: HassEntityState, state?: string) => string;
   /** @since Home Assistant 2024.4 */
-  formatEntityAttributeName?: (stateObj: HassEntity, attribute: string) => string;
+  formatEntityAttributeName?: (stateObj: HassEntityState, attribute: string) => string;
   /** @since Home Assistant 2024.4 */
   formatEntityAttributeValue?: (
-    stateObj: HassEntity,
+    stateObj: HassEntityState,
     attribute: string,
     value?: unknown
   ) => string;
@@ -322,7 +322,7 @@ export interface HomeAssistant {
    * `hass.config.version` before calling with a card's `name` option.
    */
   formatEntityName?: (
-    stateObj: HassEntity,
+    stateObj: HassEntityState,
     name?: string | EntityNameItem | EntityNameItem[],
     options?: EntityNameOptions
   ) => string;
@@ -435,7 +435,7 @@ export interface LovelaceCardFeatureContext {
 export interface LovelaceCardFeature extends HTMLElement {
   hass?: HomeAssistant;
   /** @deprecated Use `context` instead */
-  stateObj?: HassEntity;
+  stateObj?: HassEntityState;
   context?: LovelaceCardFeatureContext;
   setConfig(config: LovelaceCardFeatureConfig): void;
   color?: string;
@@ -480,7 +480,7 @@ export interface CustomCardFeatureEntry {
     context: LovelaceCardFeatureContext
   ) => boolean;
   /** @deprecated Use `isSupported` instead */
-  supported?: (stateObj: HassEntity) => boolean;
+  supported?: (stateObj: HassEntityState) => boolean;
 }
 
 export interface LovelaceConfig {
