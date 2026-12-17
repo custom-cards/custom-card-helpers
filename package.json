@@ -48,7 +48,7 @@
     "lit": ">=3.0.0"
   },
   "devDependencies": {
-    "@rollup/plugin-typescript": "^12.3.1",
+    "@rollup/plugin-typescript": "^12.4.0",
     "jsdom": "^31.3.0",
     "lit": "^3.3.3",
     "rollup": "^4.68.3",
