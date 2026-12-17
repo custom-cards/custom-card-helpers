@@ -1,4 +1,5 @@
-const typescript = require("@rollup/plugin-typescript");
+const esbuildModule = require("rollup-plugin-esbuild");
+const esbuild = esbuildModule.default || esbuildModule;
 const pkg = require("./package.json");
 
 const externalPackages = [
@@ -23,13 +24,7 @@ const globals = {
 module.exports = {
   input: "src/index.ts",
   external: isExternal,
-  plugins: [
-    typescript({
-      declaration: false,
-      target: "ES6",
-      module: "ESNext",
-    }),
-  ],
+  plugins: [esbuild({ target: "es6" })],
   output: [
     {
       file: "dist/index.js",
