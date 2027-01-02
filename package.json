@@ -6,9 +6,7 @@
   "umd:main": "dist/index.umd.js",
   "module": "dist/index.m.js",
   "source": "src/index.ts",
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "dev": "rollup -c rollup.config.cjs -w",
@@ -19,36 +17,21 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/custom-cards/custom-card-helpers.git"
-  },
-  "keywords": [
-    "home",
-    "assistant",
-    "custom",
-    "cards"
-  ],
+  "repository": { "type": "git", "url": "git+https://github.com/custom-cards/custom-card-helpers.git" },
+  "keywords": ["home", "assistant", "custom", "cards"],
   "author": "Ian Richardson",
   "license": "MIT",
-  "engines": {
-    "node": ">=24",
-    "npm": ">=11"
-  },
-  "bugs": {
-    "url": "https://github.com/custom-cards/custom-card-helpers/issues"
-  },
+  "engines": { "node": ">=24", "npm": ">=11" },
+  "bugs": { "url": "https://github.com/custom-cards/custom-card-helpers/issues" },
   "homepage": "https://github.com/custom-cards/custom-card-helpers#readme",
   "dependencies": {
     "home-assistant-js-websocket": "^9.11.0",
     "intl-messageformat": "^13.0.0",
     "superstruct": "^2.0.2"
   },
-  "peerDependencies": {
-    "lit": ">=3.0.0"
-  },
+  "peerDependencies": { "lit": ">=3.0.0" },
   "devDependencies": {
-    "@rollup/plugin-typescript": "^12.4.0",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
     "lit": "^3.3.3",
     "rollup": "^5.2.1",
