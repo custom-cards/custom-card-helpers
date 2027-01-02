@@ -13,7 +13,7 @@
     "build:types": "tsc --project tsconfig.json --emitDeclarationOnly --declaration --declarationMap false --outDir dist",
     "build:js": "rollup -c rollup.config.cjs",
     "build": "npm run clean && npm run build:types && npm run build:js",
-    "docs": "typedoc --githubPages --out docs src",
+    "docs": "node --import ./scripts/typedoc-minimatch-compat.mjs ./node_modules/typedoc/bin/typedoc --githubPages --out docs src",
     "test": "vitest run",
     "test:watch": "vitest"
   },
